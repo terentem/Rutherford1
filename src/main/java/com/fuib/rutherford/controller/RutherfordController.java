@@ -1,4 +1,4 @@
-package com.fuib.rutherford;
+package com.fuib.rutherford.controller;
 
 import com.fuib.rutherford.entity.Professor;
 import com.fuib.rutherford.repository.ProfessorRepository;

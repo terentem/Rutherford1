@@ -1,0 +1,16 @@
+id,course_code,title,number_of_credits,department_id
+1,IT_01,IT_essential,1,1
+2,IT_02,IT_middle,2,1
+3,IT_03,IT_master,3,1
+4,S_01,Science_essential,1,3
+5,S_02,Science_middle,2,3
+6,S_03,Science_master,3,3
+7,L_01,Law_essential,1,4
+8,L_02,Law_middle,2,4
+9,L_03,Law_master,3,4
+10,Li_01,Literature_essential,1,6
+11,Li_02,Literature_middle,2,6
+12,Li_03,Literature_master,3,6
+13,Sh_01,Show_bis_essential,1,5
+14,Sh_02,Show_bis_middle,2,5
+15,Sh_03,Show_bis_master,3,5

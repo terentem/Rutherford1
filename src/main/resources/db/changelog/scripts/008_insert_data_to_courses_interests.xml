@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+<changeSet id="15-insert-data-to-courses_interests" author="terentem">
+
+        <loadData
+                file="../data/corses_interests_map.csv"
+                relativeToChangelogFile="true"
+                tableName="courses_interests"
+                separator=","
+                encoding="UTF-8">
+
+            <column name="course_id" type="NUMERIC"/>
+            <column name="interest_id" type="NUMERIC"/>
+
+
+        </loadData>
+
+        <rollback>
+            <delete
+tableName="courses_interests"/>
+        </rollback>
+
+    </changeSet>
+
+</databaseChangeLog>

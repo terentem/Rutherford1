@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="001-create-schema" author="developer">
+        <sqlFile
+                path="scripts/schema.sql"
+                relativeToChangelogFile="true"
+                splitStatements="true"
+                stripComments="true"/>
+    </changeSet>
+    <include file="scripts/002_insert_data_to_term_types.xml"
+             relativeToChangelogFile="true"/>
+    <include file="scripts/002a_insert_data_to_departments.xml"
+             relativeToChangelogFile="true"/>
+    <include file="scripts/003_insert_data_to_courses.xml"
+             relativeToChangelogFile="true"/>
+    <include file="scripts/004_add_indexes_on_termId_and_professorId_in_offerings.sql"
+             relativeToChangelogFile="true"/>
+    <include file="scripts/005_insert_data_to_professors.xml"
+             relativeToChangelogFile="true"/>
+    <include file="scripts/006_alter_table_add_unique_to_offerings.sql"
+             relativeToChangelogFile="true"/>
+    <include file="scripts/007_insert_data_to_offerings.xml"
+             relativeToChangelogFile="true"/>
+
+    <include file="scripts/008_insert_data_to_courses_interests.xml"
+             relativeToChangelogFile="true"/>
+
+</databaseChangeLog>

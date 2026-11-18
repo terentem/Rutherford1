@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+<changeSet id="2-insert-data-to-term-types" author="terentem">
+
+        <loadData
+                file="../data/term_types.csv"
+                relativeToChangelogFile="true"
+                tableName="term_types"
+                separator=","
+                encoding="UTF-8">
+
+            <column name="id" type="NUMERIC"/>
+            <column name="title" type="STRING"/>
+
+        </loadData>
+    <sql>
+        SELECT setval(
+                       pg_get_serial_sequence('public.term_types', 'id'),
+                       COALESCE((SELECT MAX(id) FROM public.term_types), 1),
+                       EXISTS (SELECT 1 FROM public.term_types)
+               );
+    </sql>
+        <rollback>
+            <delete tableName="term_types"/>
+        </rollback>
+
+    </changeSet>
+
+</databaseChangeLog>

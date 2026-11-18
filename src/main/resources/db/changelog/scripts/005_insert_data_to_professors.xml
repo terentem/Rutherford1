@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+<changeSet id="5-insert-data-to-professors" author="terentem">
+
+        <loadData
+                file="../data/professors.csv"
+                relativeToChangelogFile="true"
+                tableName="professors"
+                separator=","
+                encoding="UTF-8">
+
+            <column name="name" type="STRING"/>
+            <column name="email" type="STRING"/>
+            <column name="department_id" type="NUMERIC"/>
+
+        </loadData>
+
+        <rollback>
+            <delete
+tableName="professors"/>
+        </rollback>
+
+    </changeSet>
+
+</databaseChangeLog>

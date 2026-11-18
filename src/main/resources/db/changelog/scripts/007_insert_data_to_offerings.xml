@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+<changeSet id="8-insert-data-to-offerings" author="terentem">
+
+        <loadData
+                file="../data/offerings.csv"
+                relativeToChangelogFile="true"
+                tableName="offerings"
+                separator=","
+                encoding="UTF-8">
+
+            <column name="id" type="NUMERIC"/>
+            <column name="course_id" type="NUMERIC"/>
+            <column name="term_id" type="NUMERIC"/>
+            <column name="professor_id" type="NUMERIC"/>
+
+        </loadData>
+    <sql>
+        SELECT setval(
+                       pg_get_serial_sequence('public.offerings', 'id'),
+                       COALESCE((SELECT MAX(id) FROM public.offerings), 1),
+                       EXISTS (SELECT 1 FROM public.offerings)
+               );
+    </sql>
+        <rollback>
+            <delete
+tableName="offerings"/>
+        </rollback>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -5,6 +5,7 @@ import com.fuib.rutherford.dto.professor.ResponseProfessorDto;
 import com.fuib.rutherford.entity.Professor;
 import com.fuib.rutherford.mapper.ProfessorMapper;
 import com.fuib.rutherford.service.ProfessorService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,11 +22,6 @@ public class ProfessorController {
         this.professorMapper = professorMapper;
     }
 
-    @GetMapping("/")
-    public String hello() {
-        return "Hi, from Rutherford Spring";
-    }
-
     @GetMapping("/professors")
     public List<ResponseProfessorDto> getAll() {
         return professorService.findAll();
@@ -38,8 +34,7 @@ public class ProfessorController {
 
     @PostMapping("/professors")
     @ResponseStatus(HttpStatus.CREATED)
-    public List<ResponseProfessorDto> create(@RequestBody RequestProfessorDto requestProfessorDto) {
-        System.out.println("Hi, from POST/professors");
+    public List<ResponseProfessorDto> create(@Valid @RequestBody RequestProfessorDto requestProfessorDto) {
         Professor professor = professorMapper.toEntity(requestProfessorDto);
         Long departmentId = requestProfessorDto.departmentId();
         return professorService.create(professor, departmentId);
@@ -47,8 +42,7 @@ public class ProfessorController {
 
     @PutMapping("/professors/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public List<ResponseProfessorDto> update(@RequestBody RequestProfessorDto requestProfessorDto, @PathVariable Long id) {
-        System.out.println("Hi, from PUT/professors");
+    public List<ResponseProfessorDto> update(@Valid @RequestBody RequestProfessorDto requestProfessorDto, @PathVariable Long id) {
         Professor professor = professorMapper.toEntity(requestProfessorDto);
         Long departmentId = requestProfessorDto.departmentId();
         return professorService.update(professor, departmentId, id);
@@ -57,7 +51,6 @@ public class ProfessorController {
     @DeleteMapping("/professors/{id}")
     @ResponseStatus(HttpStatus.OK)
     public List<ResponseProfessorDto> delete(@PathVariable Long id) {
-        System.out.println("Hi, from DELETE/professors");
         return professorService.delete(id);
     }
 }

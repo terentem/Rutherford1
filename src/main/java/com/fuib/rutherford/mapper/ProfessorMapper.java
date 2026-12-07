@@ -28,4 +28,8 @@ public interface ProfessorMapper {
     @Mapping(source = "department.id",
             target = "departmentId")
     ResponseProfessorDto toDtoWithDepartmentId(Professor professor);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "department", ignore = true)
+    Professor responseToEntity(ResponseProfessorDto response);
 }

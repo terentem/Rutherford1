@@ -2,9 +2,12 @@ package com.fuib.rutherford.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 
 @Data
 @Entity
+@NoArgsConstructor
 @Table(
         name = "professors",
         uniqueConstraints = {
@@ -46,6 +49,4 @@ public class Professor {
     )
     private Department department;
 
-    public Professor() {
-    }
 }

@@ -1,0 +1,64 @@
+package com.fuib.rutherford.config;
+
+import com.fuib.rutherford.dto.professor.RequestProfessorDto;
+import com.fuib.rutherford.dto.professor.ResponseProfessorDto;
+import com.fuib.rutherford.entity.Professor;
+import com.fuib.rutherford.mapper.DepartmentMapper;
+import com.fuib.rutherford.mapper.ProfessorMapper;
+import com.fuib.rutherford.repository.DepartmentRepository;
+import com.fuib.rutherford.repository.ProfessorRepository;
+import com.fuib.rutherford.service.DepartmentService;
+import com.fuib.rutherford.service.ProfessorService;
+import org.mapstruct.factory.Mappers;
+import org.mockito.Mockito;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.result.MockMvcResultHandlers;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
+
+//@ComponentScan
+//@Configuration
+public class CommonTestConfig {
+/*
+    //@Bean
+    public MockMvc mockMvc(WebApplicationContext webApplicationContext) {
+        return MockMvcBuilders.webAppContextSetup(webApplicationContext)
+                .alwaysDo(MockMvcResultHandlers.print())
+                .build();
+    }
+
+
+   // @Bean
+    public ProfessorRepository professorRepository() {
+        return Mockito.mock(ProfessorRepository.class);
+    }
+
+    //@Bean
+    public DepartmentRepository departmentRepository() {
+        return Mockito.mock(DepartmentRepository.class);
+    }
+
+   // @Bean
+    public ProfessorMapper professorMapper(){
+        return Mappers.getMapper(ProfessorMapper.class);}
+
+    //@Bean
+    public DepartmentMapper departmentMapper(){
+        return Mappers.getMapper(DepartmentMapper.class);
+    }
+
+   // @Bean
+    public DepartmentService departmentService(DepartmentRepository departmentRepository, DepartmentMapper departmentMapper){
+        return new DepartmentService(departmentRepository, departmentMapper);
+    };
+
+   // @Bean
+    public ProfessorService professorService(ProfessorRepository professorRepository,ProfessorMapper professorMapper, DepartmentService departmentService, DepartmentMapper departmentMapper){
+        return new ProfessorService(professorRepository, professorMapper, departmentService,departmentMapper );
+    }*/
+}

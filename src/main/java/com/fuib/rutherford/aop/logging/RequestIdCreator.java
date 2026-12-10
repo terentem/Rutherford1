@@ -13,7 +13,6 @@ import java.util.UUID;
 
 @Component
 public class RequestIdCreator extends OncePerRequestFilter {
-    private static final String HEADER_NAME = "REQUEST-ID";
 
     @Override
     protected void doFilterInternal(
@@ -22,14 +21,14 @@ public class RequestIdCreator extends OncePerRequestFilter {
             FilterChain filterChain
     ) throws ServletException, IOException {
 
-        String correlationId = UUID.randomUUID().toString();
+        String internalHttpRequestId = UUID.randomUUID().toString();
 
-        MDC.put("REQUEST-ID", correlationId);
+        MDC.put("INTERNAL-HTTP-REQUEST-ID", internalHttpRequestId);
 
         try {
             filterChain.doFilter(request, response);
         } finally {
-            MDC.remove("REQUEST-ID");
+            MDC.remove("INTERNAL-HTTP-REQUEST-ID");
         }
     }
 }

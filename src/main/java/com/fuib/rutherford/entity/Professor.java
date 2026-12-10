@@ -1,13 +1,14 @@
 package com.fuib.rutherford.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 @Data
 @Entity
 @NoArgsConstructor
+@AllArgsConstructor
 @Table(
         name = "professors",
         uniqueConstraints = {
@@ -18,18 +19,6 @@ import lombok.RequiredArgsConstructor;
         }
 )
 public class Professor {
-
-    public Professor(Long id, String name, String email, Department department) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.department = department;
-    }
-    public Professor(Long id, String name, String email) {
-        this.id = id;
-        this.name = name;
-        this.email = email; this.department = department;
-    }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

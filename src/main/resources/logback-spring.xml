@@ -25,7 +25,7 @@
                         "operation":"%logger{40}",
                         "thread":"%thread",
                         "message":"%message",
-                        "HTTP-REQUEST-ID":"%X{REQUEST-ID}",
+                        "INTERNAL-HTTP-REQUEST-ID":"%X{INTERNAL-HTTP-REQUEST-ID}",
                         "app_name":"${app-name}",
                         "app_version":"${app-version}"
                         }

@@ -6,7 +6,6 @@ import com.fuib.rutherford.entity.Department;
 import com.fuib.rutherford.entity.Professor;
 import com.fuib.rutherford.mapper.DepartmentMapper;
 import com.fuib.rutherford.mapper.ProfessorMapper;
-import com.fuib.rutherford.repository.DepartmentRepository;
 import com.fuib.rutherford.repository.ProfessorRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -19,8 +18,6 @@ public class ProfessorService {
 
     private final ProfessorRepository professorRepository;
     private final ProfessorMapper professorMapper;
-    private final DepartmentRepository departmentRepository;
-    private final ProfessorJdbcRepository professorJdbcRepository;
     private final DepartmentService departmentService;
     private final DepartmentMapper departmentMapper;
 
@@ -40,7 +37,7 @@ public class ProfessorService {
 
     public List<ResponseProfessorDto> create(Professor professor, Long departmentId) {
         ResponseDepartmentDto responseDepartmentDto = departmentService.findById(departmentId).getFirst();
-        Department department = departmentMapper.toEntity(responseDepartmentDto);
+        Department department = departmentMapper.toResponseEntity(responseDepartmentDto);
         professor.setDepartment(department);
         Professor savedProfessor = professorRepository.save(professor);
         ResponseProfessorDto responseProfessorDto = professorMapper.toDtoWithDepartmentId(savedProfessor);
@@ -49,7 +46,7 @@ public class ProfessorService {
 
     public List<ResponseProfessorDto> update(Professor professor, Long departmentId, Long professorId) {
         ResponseDepartmentDto responseDepartmentDto = departmentService.findById(departmentId).getFirst();
-        Department department = departmentMapper.toEntity(responseDepartmentDto);
+        Department department = departmentMapper.toResponseEntity(responseDepartmentDto);
         professor.setDepartment(department);
         professor.setId(professorId);
         Professor savedProfessor = professorRepository.save(professor);

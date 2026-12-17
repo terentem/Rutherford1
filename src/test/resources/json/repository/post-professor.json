@@ -1,5 +1,10 @@
 {
-  "name": "Jack Black",
-  "email": "jbc@oxford.edu",
-  "departmentId": 1
+  "id": 1,
+  "name": "Black Jack",
+  "email": "jbj@oxford.edu",
+  "department": {
+    "id": 1,
+    "name": "IT",
+    "building": "A1"
+  }
 }

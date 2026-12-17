@@ -15,12 +15,11 @@ public interface ProfessorMapper {
             target = "department"
     )
     @Mapping(
-            target = "departmentId", ignore=true
+            target = "departmentId", ignore = true
     )
     ResponseProfessorDto toDto(Professor professor);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "department", ignore = true)
     Professor toEntity(RequestProfessorDto request);
 
     @Mapping(source = "department.name",

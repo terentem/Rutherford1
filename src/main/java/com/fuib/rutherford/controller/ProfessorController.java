@@ -36,16 +36,16 @@ public class ProfessorController {
     @ResponseStatus(HttpStatus.CREATED)
     public List<ResponseProfessorDto> create(@Valid @RequestBody RequestProfessorDto requestProfessorDto) {
         Professor professor = professorMapper.toEntity(requestProfessorDto);
-        Long departmentId = requestProfessorDto.departmentId();
-        return professorService.create(professor, departmentId);
+        Long departmentId = requestProfessorDto.department().getId();
+        return professorService.create(professor);
     }
 
     @PutMapping("/professors/{id}")
     @ResponseStatus(HttpStatus.OK)
     public List<ResponseProfessorDto> update(@Valid @RequestBody RequestProfessorDto requestProfessorDto, @PathVariable Long id) {
         Professor professor = professorMapper.toEntity(requestProfessorDto);
-        Long departmentId = requestProfessorDto.departmentId();
-        return professorService.update(professor, departmentId, id);
+        Long departmentId = requestProfessorDto.department().getId();
+        return professorService.update(professor, id);
     }
 
     @DeleteMapping("/professors/{id}")

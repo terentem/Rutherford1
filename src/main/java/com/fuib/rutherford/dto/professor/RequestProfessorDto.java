@@ -1,5 +1,7 @@
 package com.fuib.rutherford.dto.professor;
 
+import com.fuib.rutherford.entity.Department;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 
 public record RequestProfessorDto(
@@ -17,8 +19,8 @@ public record RequestProfessorDto(
         @Email(message = "must be in email format")
         String email,
 
-        @NotNull(message = "Department ID is required")
-        @Positive(message = "Department ID must be positive")
-        Long departmentId
+        @NotNull(message = "Department is required")
+        @Valid
+        Department department
 ) {
 }

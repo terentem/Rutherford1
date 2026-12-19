@@ -1,8 +1,6 @@
 package com.fuib.rutherford.service;
 
-import com.fuib.rutherford.dto.department.ResponseDepartmentDto;
 import com.fuib.rutherford.dto.professor.ResponseProfessorDto;
-import com.fuib.rutherford.entity.Department;
 import com.fuib.rutherford.entity.Professor;
 import com.fuib.rutherford.mapper.DepartmentMapper;
 import com.fuib.rutherford.mapper.ProfessorMapper;
@@ -35,19 +33,14 @@ public class ProfessorService {
                 .toList();
     }
 
-    public List<ResponseProfessorDto> create(Professor professor, Long departmentId) {
-        ResponseDepartmentDto responseDepartmentDto = departmentService.findById(departmentId).getFirst();
-        Department department = departmentMapper.toResponseEntity(responseDepartmentDto);
-        professor.setDepartment(department);
+    public List<ResponseProfessorDto> create(Professor professor) {
+        //ResponseDepartmentDto responseDepartmentDto = departmentService.findById(professor.getDepartment().getId()).getFirst();
         Professor savedProfessor = professorRepository.save(professor);
         ResponseProfessorDto responseProfessorDto = professorMapper.toDtoWithDepartmentId(savedProfessor);
         return List.of(responseProfessorDto);
     }
 
-    public List<ResponseProfessorDto> update(Professor professor, Long departmentId, Long professorId) {
-        ResponseDepartmentDto responseDepartmentDto = departmentService.findById(departmentId).getFirst();
-        Department department = departmentMapper.toResponseEntity(responseDepartmentDto);
-        professor.setDepartment(department);
+    public List<ResponseProfessorDto> update(Professor professor, Long professorId) {
         professor.setId(professorId);
         Professor savedProfessor = professorRepository.save(professor);
         ResponseProfessorDto responseProfessorDto = professorMapper.toDtoWithDepartmentId(savedProfessor);

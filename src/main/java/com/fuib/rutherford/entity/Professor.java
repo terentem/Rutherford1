@@ -37,5 +37,4 @@ public class Professor {
             foreignKey = @ForeignKey(name = "fk_professors_departments")
     )
     private Department department;
-
 }

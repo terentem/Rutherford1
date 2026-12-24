@@ -1,0 +1,12 @@
+{
+  "Result": "OK",
+  "data": [
+    {
+      "id": 1,
+      "name": "Black Jack",
+      "email": "jbj@oxford.edu",
+      "department": "IT"
+    }
+  ],
+  "count": 1
+}

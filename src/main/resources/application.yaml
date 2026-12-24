@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: Rutherford
+  # PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5434/rutherford
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.xml
+
+springdoc:
+  swagger-ui:
+    url: /swagger.yaml
+  api-docs:
+    enabled: false

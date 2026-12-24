@@ -18,7 +18,6 @@ import tools.jackson.databind.ObjectMapper;
 import java.io.IOException;
 
 @AutoConfigureJsonTesters
-@WebMvcTest({ProfessorController.class, DepartmentController.class})
 @ContextConfiguration(classes = {RutherfordApplication.class, CommonTestConfig.class})
 @Import(CommonTestConfig.class)
 public abstract class BaseWebMvcTest {

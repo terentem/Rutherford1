@@ -1,5 +1,6 @@
 package com.fuib.rutherford.controller;
 
+import com.fuib.rutherford.dto.ResponseWrapperDto;
 import com.fuib.rutherford.dto.department.RequestDepartmentDto;
 import com.fuib.rutherford.dto.department.ResponseDepartmentDto;
 import com.fuib.rutherford.entity.Department;
@@ -10,8 +11,6 @@ import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @AllArgsConstructor
 public class DepartmentController {
@@ -19,32 +18,32 @@ public class DepartmentController {
     private final DepartmentMapper departmentMapper;
 
     @GetMapping("/departments")
-    public List<ResponseDepartmentDto> getAll() {
-        return departmentService.findAll();
+    public ResponseWrapperDto<ResponseDepartmentDto> getAll() {
+        return new ResponseWrapperDto<>(departmentService.findAll());
     }
 
     @GetMapping("/departments/{id}")
-    public List<ResponseDepartmentDto> getById(@PathVariable Long id) {
-        return departmentService.findById(id);
+    public ResponseWrapperDto<ResponseDepartmentDto> getById(@PathVariable Long id) {
+        return new ResponseWrapperDto<>(departmentService.findById(id));
     }
 
     @PostMapping("/departments")
     @ResponseStatus(HttpStatus.CREATED)
-    public List<ResponseDepartmentDto> create(@Valid @RequestBody RequestDepartmentDto requestDepartmentDto) {
+    public ResponseWrapperDto<ResponseDepartmentDto> create(@Valid @RequestBody RequestDepartmentDto requestDepartmentDto) {
         Department department = departmentMapper.toEntity(requestDepartmentDto);
-        return departmentService.create(department);
+        return new ResponseWrapperDto<>(departmentService.create(department));
     }
 
     @PutMapping("/departments/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public List<ResponseDepartmentDto> update(@Valid @RequestBody RequestDepartmentDto requestDepartmentDto, @PathVariable Long id) {
+    public ResponseWrapperDto<ResponseDepartmentDto> update(@Valid @RequestBody RequestDepartmentDto requestDepartmentDto, @PathVariable Long id) {
         Department department = departmentMapper.toEntity(requestDepartmentDto);
-        return departmentService.update(department, id);
+        return new ResponseWrapperDto<>(departmentService.update(department, id));
     }
 
     @DeleteMapping("/departments/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public List<ResponseDepartmentDto> delete(@PathVariable Long id) {
-        return departmentService.delete(id);
+    public ResponseWrapperDto<ResponseDepartmentDto> delete(@PathVariable Long id) {
+        return new ResponseWrapperDto<>(departmentService.delete(id));
     }
 }

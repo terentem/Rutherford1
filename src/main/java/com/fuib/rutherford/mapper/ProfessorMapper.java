@@ -1,7 +1,9 @@
 package com.fuib.rutherford.mapper;
 
+import com.fuib.rutherford.dto.department.DepartmentDto;
 import com.fuib.rutherford.dto.professor.RequestProfessorDto;
 import com.fuib.rutherford.dto.professor.ResponseProfessorDto;
+import com.fuib.rutherford.entity.Department;
 import com.fuib.rutherford.entity.Professor;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -19,8 +21,12 @@ public interface ProfessorMapper {
     )
     ResponseProfessorDto toDto(Professor professor);
 
+
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "department", source = "department")
     Professor toEntity(RequestProfessorDto request);
+
+    Department toDepartment(DepartmentDto dto);
 
     @Mapping(source = "department.name",
             target = "department")
@@ -28,7 +34,4 @@ public interface ProfessorMapper {
             target = "departmentId")
     ResponseProfessorDto toDtoWithDepartmentId(Professor professor);
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "department", ignore = true)
-    Professor responseToEntity(ResponseProfessorDto response);
 }

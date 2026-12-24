@@ -1,56 +1,50 @@
 package com.fuib.rutherford.controller;
 
+import com.fuib.rutherford.dto.ResponseWrapperDto;
 import com.fuib.rutherford.dto.professor.RequestProfessorDto;
 import com.fuib.rutherford.dto.professor.ResponseProfessorDto;
 import com.fuib.rutherford.entity.Professor;
 import com.fuib.rutherford.mapper.ProfessorMapper;
 import com.fuib.rutherford.service.ProfessorService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
+@RequiredArgsConstructor
 public class ProfessorController {
 
     private final ProfessorService professorService;
     private final ProfessorMapper professorMapper;
 
-    public ProfessorController(ProfessorService professorService, ProfessorMapper professorMapper) {
-        this.professorService = professorService;
-        this.professorMapper = professorMapper;
-    }
-
     @GetMapping("/professors")
-    public List<ResponseProfessorDto> getAll() {
-        return professorService.findAll();
+    public ResponseWrapperDto<ResponseProfessorDto> getAll() {
+        return new ResponseWrapperDto<>(professorService.findAll());
     }
 
     @GetMapping("/professors/{id}")
-    public List<ResponseProfessorDto> getById(@PathVariable Long id) {
-        return professorService.findById(id);
+    public ResponseWrapperDto<ResponseProfessorDto> getById(@PathVariable Long id) {
+        return new ResponseWrapperDto<>(professorService.findById(id));
     }
 
     @PostMapping("/professors")
     @ResponseStatus(HttpStatus.CREATED)
-    public List<ResponseProfessorDto> create(@Valid @RequestBody RequestProfessorDto requestProfessorDto) {
+    public ResponseWrapperDto<ResponseProfessorDto> create(@Valid @RequestBody RequestProfessorDto requestProfessorDto) {
         Professor professor = professorMapper.toEntity(requestProfessorDto);
-        Long departmentId = requestProfessorDto.department().getId();
-        return professorService.create(professor);
+        return new ResponseWrapperDto<>(professorService.create(professor));
     }
 
     @PutMapping("/professors/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public List<ResponseProfessorDto> update(@Valid @RequestBody RequestProfessorDto requestProfessorDto, @PathVariable Long id) {
+    public ResponseWrapperDto<ResponseProfessorDto> update(@Valid @RequestBody RequestProfessorDto requestProfessorDto, @PathVariable Long id) {
         Professor professor = professorMapper.toEntity(requestProfessorDto);
-        Long departmentId = requestProfessorDto.department().getId();
-        return professorService.update(professor, id);
+        return new ResponseWrapperDto<>(professorService.update(professor, id));
     }
 
     @DeleteMapping("/professors/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public List<ResponseProfessorDto> delete(@PathVariable Long id) {
-        return professorService.delete(id);
+    public ResponseWrapperDto<ResponseProfessorDto> delete(@PathVariable Long id) {
+        return new ResponseWrapperDto<>(professorService.delete(id));
     }
 }
